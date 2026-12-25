@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/**
+ * Design tokens for Trajectory Training and Consultancy.
+ *
+ * The visual language is editorial rather than "AI product": a warm off-white page,
+ * crisp white bands that alternate with it, ink (#0F172A) for headings, a light grey
+ * band (#dadada) for the footer and contact strips, and a single restrained blue accent
+ * (#2C4995). One accent only — nothing else is allowed to compete with it.
+ *
+ * Colours are stored as RGB channels so Tailwind alpha modifiers keep working
+ * (`bg-navy/5`, `border-white/10`). Utility names (`navy`, `royal`, `teal`) are kept
+ * stable so existing markup and the admin keep working; the values below are the brand.
+ */
+:root {
+  --color-navy: 15 23 42; /* #0F172A — ink: headings, footer, dark bands */
+  --color-royal: 44 73 149; /* #2C4995 — accent: actions, active nav, focus borders */
+  --color-teal: 44 73 149; /* #2C4995 — accent: eyebrows, markers, links, focus ring */
+  --color-royal-dark: 34 58 120; /* #223A78 — accent hover/active, a shade darker */
+  --color-white: 255 255 255; /* #FFFFFF — crisp white bands and cards */
+
+  /* Warm neutrals — nothing here is pure grey, so the page never reads as "tech blue". */
+  --color-ink: 15 23 42;
+  --color-muted: 71 85 105;
+  --color-line: 228 226 220;
+  --color-surface: 250 249 246; /* #FAF9F6 warm off-white page background */
+  --color-surface-2: 243 241 235;
+  --color-band: 218 218 218; /* #DADADA — light grey band: footer, contact strips, admin chrome */
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+  --font-display: var(--font-fraunces), 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, 'Cascadia Mono', Menlo, Consolas, monospace;
+  --font-urdu: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif;
+
+  --radius: 8px;
+  --radius-sm: 4px;
+  --header-height: 68px;
+  --content-max: 1200px;
+  --prose-max: 68ch;
+
+  --space-sm: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+  --space-md: clamp(3.5rem, 2.8rem + 3vw, 5rem);
+  --space-lg: clamp(4.5rem, 3.5rem + 4vw, 7rem);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header-height);
+  }
+
+  body {
+    @apply bg-surface text-ink antialiased;
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-semibold text-navy;
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Numbers must line up in tables, fee lists and stat rows. */
+  time,
+  .tabular,
+  td,
+  th {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--color-teal));
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: rgb(var(--color-teal) / 0.16);
+  }
+
+  hr {
+    @apply border-line;
+  }
+}
+
+@layer utilities {
+  /* Thin hairline used between list rows instead of full card borders. */
+  .divider-x {
+    @apply border-t border-line;
+  }
+
+  .hairline {
+    @apply border border-line;
+  }
+
+  /* Small caps metadata line used above row lists and under stat callouts. */
+  .meta-label {
+    @apply text-[11px] font-medium uppercase tracking-[0.14em] text-muted;
+  }
+
+  .urdu {
+    font-family: var(--font-urdu);
+    direction: rtl;
+    line-height: 2.2;
+  }
+
+  /* Screen-reader-only text that still accepts focus. */
+  .sr-only-focusable:not(:focus):not(:focus-within) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
