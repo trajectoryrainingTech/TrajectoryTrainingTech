@@ -1,4 +1,3 @@
-import type { Metadata } from 'next';
 import {
   contact,
   site,
@@ -8,6 +7,7 @@ import {
   type SectionBlock,
 } from '@trajectory/shared';
 import { mediaUrl } from './content';
+import type { PageHead } from './head';
 
 /**
  * Shared SEO helpers for the public storefront.
@@ -42,38 +42,28 @@ export interface PageMetadataInput {
   noindex?: boolean;
 }
 
-/** The one metadata shape every public route returns, so OG/Twitter/canonical never diverge. */
-export function buildMetadata(input: PageMetadataInput): Metadata {
+/** The one head shape every public route applies, so OG/Twitter/canonical never diverge. */
+export function buildMetadata(input: PageMetadataInput): PageHead {
   const canonical = input.canonical || absoluteUrl(input.path);
-  const image = input.ogImageId
-    ? [{ url: mediaUrl(input.ogImageId), alt: input.ogImageAlt || input.title }]
-    : undefined;
+  const image = input.ogImageId ? mediaUrl(input.ogImageId) : undefined;
 
   return {
-    title: { absolute: input.title },
+    title: input.title,
     description: input.description,
-    alternates: { canonical },
-    openGraph: {
-      type: 'website',
-      siteName: site.name,
-      locale: site.locale,
-      url: absoluteUrl(input.path),
-      title: input.title,
-      description: input.description,
-      images: image,
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: input.title,
-      description: input.description,
-      images: image?.map((entry) => entry.url),
-    },
-    robots: input.noindex ? { index: false, follow: false } : undefined,
+    canonical,
+    robots: input.noindex ? 'noindex, nofollow' : undefined,
+    ogType: 'website',
+    ogTitle: input.title,
+    ogDescription: input.description,
+    ogUrl: absoluteUrl(input.path),
+    ogImageUrl: image,
+    ogImageAlt: image ? input.ogImageAlt || input.title : undefined,
+    twitterCard: 'summary_large_image',
   };
 }
 
-/** Convenience wrapper used by every public route's `generateMetadata`. */
-export function metadataFromSeo(seo: PageSeo, path: string): Metadata {
+/** Convenience wrapper used by every public route. */
+export function metadataFromSeo(seo: PageSeo, path: string): PageHead {
   return buildMetadata({
     title: seo.title,
     description: seo.metaDescription,

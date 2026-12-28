@@ -9,7 +9,7 @@ export const site = {
   tagline: 'Transforming Education Through AI, STEM & Emerging Technologies.',
   description:
     'Trajectory Training and Consultancy is transforming education through AI, STEM and emerging technologies. We design STEM, robotics, IoT and AI programmes, train the teachers who run them, and support schools, colleges and universities term after term.',
-  url: process.env.PUBLIC_SITE_URL ?? 'https://trajectorytraining.org',
+  url: import.meta.env.VITE_SITE_URL ?? 'https://trajectorytraining.org',
   locale: 'en_PK',
   country: 'PK',
   city: 'Karachi',

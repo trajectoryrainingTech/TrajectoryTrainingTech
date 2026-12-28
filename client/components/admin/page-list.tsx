@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import Link from 'next/link';
+import { Link } from 'react-router-dom';
 import { FileStack, Loader2, Pencil, Search } from 'lucide-react';
 import type { AdminPageSummary } from '@trajectory/shared';
 import { ApiRequestError, apiFetch } from '@/lib/api';
@@ -141,7 +141,7 @@ export function PageList({
                   <td className="hidden px-4 py-3 text-muted md:table-cell">{formatDate(page.updatedAt)}</td>
                   <td className="px-4 py-3 text-right">
                     <Link
-                      href={`/admin/pages/${page.slug}`}
+                      to={`/admin/pages/${page.slug}`}
                       className="inline-flex items-center gap-1.5 rounded-sm border border-navy/20 px-2.5 py-1.5 text-xs text-navy transition-colors hover:border-royal/40 hover:bg-royal/5"
                     >
                       <Pencil className="h-3.5 w-3.5" aria-hidden="true" />

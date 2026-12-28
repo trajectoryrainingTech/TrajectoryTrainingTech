@@ -1,0 +1,7 @@
+User-Agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+Sitemap: https://trajectorytraining.org/sitemap.xml
+Host: https://trajectorytraining.org

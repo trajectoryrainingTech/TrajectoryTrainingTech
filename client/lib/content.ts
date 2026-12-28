@@ -17,14 +17,14 @@ import {
 import { API_BASE_URL } from './api';
 
 /**
- * Server-side reads for the public storefront.
+ * Public reads for the storefront.
  *
  * Every call goes to the Express API, which returns only published records. If the API is
- * unreachable — during a `next build` with no server running, or before MongoDB is
- * attached — the shared blueprints answer instead so the pages still render.
+ * unreachable — for example before MongoDB is attached — the shared blueprints answer
+ * instead so the pages still render.
  */
 
-const REVALIDATE_SECONDS = 300;
+const REQUEST_TIMEOUT_MS = 2500;
 
 export interface SitePage {
   slug: string;
@@ -44,8 +44,7 @@ async function getJson<T>(path: string): Promise<T | null> {
   try {
     const response = await fetch(`${API_BASE_URL}/api${path}`, {
       headers: { accept: 'application/json' },
-      next: { revalidate: REVALIDATE_SECONDS, tags: ['public-content'] },
-      signal: AbortSignal.timeout(2500),
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
     if (!response.ok) return null;
     const payload = (await response.json()) as ApiResult<T> | null;
@@ -101,34 +100,40 @@ export async function getSocialHighlights(pageSize = 9): Promise<SocialItem[]> {
   return data?.items ?? [];
 }
 
+/**
+ * The five verified profiles are brand constants, so the footer and community page
+ * always have a link to offer even before MongoDB is attached.
+ */
+export const defaultSocialChannels: SocialChannelSetting[] = socialChannels.map((channel, index) => ({
+  id: channel.key,
+  key: channel.key,
+  label: channel.label,
+  handle: channel.handle,
+  url: channel.url,
+  importable: channel.importable,
+  note: channel.note,
+  order: index,
+  visible: true,
+  updatedAt: '',
+}));
+
+export const defaultSiteSettings: PublicSiteSettings = {
+  phoneDisplay: contact.phoneDisplay,
+  phoneE164: contact.phoneE164,
+  whatsappE164: contact.whatsappE164,
+  email: site.email,
+};
+
 export async function getSocialChannels(): Promise<SocialChannelSetting[]> {
   const remote = await getJson<SocialChannelSetting[]>('/social/channels');
   if (remote && remote.length > 0) return remote;
-  // The five verified profiles are brand constants, so the footer and community page
-  // always have a link to offer even before MongoDB is attached.
-  return socialChannels.map((channel, index) => ({
-    id: channel.key,
-    key: channel.key,
-    label: channel.label,
-    handle: channel.handle,
-    url: channel.url,
-    importable: channel.importable,
-    note: channel.note,
-    order: index,
-    visible: true,
-    updatedAt: '',
-  }));
+  return defaultSocialChannels;
 }
 
 export async function getPublicSiteSettings(): Promise<PublicSiteSettings> {
   const remote = await getJson<PublicSiteSettings>('/content/settings');
   if (remote) return remote;
-  return {
-    phoneDisplay: contact.phoneDisplay,
-    phoneE164: contact.phoneE164,
-    whatsappE164: contact.whatsappE164,
-    email: site.email,
-  };
+  return defaultSiteSettings;
 }
 
 /** Public URL of a GridFS asset. The API serves images with long-lived immutable caching. */

@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import Link from 'next/link';
+import { Link } from 'react-router-dom';
 import {
   DndContext,
   KeyboardSensor,
@@ -246,7 +246,7 @@ export function PageBuilder({ slug }: { slug: string }) {
           <Button variant="outline" size="sm" onClick={() => void load()}>
             Try again
           </Button>
-          <Link href="/admin/pages" className="text-sm text-royal underline-offset-2 hover:underline">
+          <Link to="/admin/pages" className="text-sm text-royal underline-offset-2 hover:underline">
             Back to pages
           </Link>
         </div>
@@ -259,7 +259,7 @@ export function PageBuilder({ slug }: { slug: string }) {
       <div className="flex flex-col gap-4 border-b border-navy/10 pb-5">
         <div className="flex flex-wrap items-center gap-3">
           <Link
-            href="/admin/pages"
+            to="/admin/pages"
             className="flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-navy"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />

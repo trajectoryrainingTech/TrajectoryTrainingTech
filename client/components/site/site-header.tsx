@@ -1,9 +1,5 @@
-'use client';
-
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
-import { usePathname } from 'next/navigation';
+import { Link, useLocation } from 'react-router-dom';
 import { Menu, MessageCircle, X } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { ButtonLink } from '@/components/ui/button';
@@ -17,7 +13,7 @@ import { isActive, siteNavLinks } from './nav-links';
  * usable on the low-end devices most school staff actually carry.
  */
 export function SiteHeader() {
-  const pathname = usePathname();
+  const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
 
   // Close the mobile panel whenever the route changes.
@@ -26,13 +22,13 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-navy/10 bg-white">
       <Container className="flex h-[68px] items-center justify-between gap-4">
-        <Link href="/" className="flex items-center" aria-label={`${site.name} home`}>
-          <Image
+        <Link to="/" className="flex items-center" aria-label={`${site.name} home`}>
+          <img
             src="/images/trajectory-logo.png"
             alt="Trajectory Training and Consultancy"
             width={258}
             height={120}
-            priority
+            fetchPriority="high"
             className="h-10 w-auto"
           />
         </Link>
@@ -43,7 +39,7 @@ export function SiteHeader() {
             return (
               <Link
                 key={link.href}
-                href={link.href}
+                to={link.href}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
                   'rounded-sm px-3 py-2 text-sm font-medium transition-colors',
@@ -93,7 +89,7 @@ export function SiteHeader() {
             {siteNavLinks.map((link) => (
               <Link
                 key={link.href}
-                href={link.href}
+                to={link.href}
                 aria-current={isActive(pathname, link.href) ? 'page' : undefined}
                 className={cn(
                   'rounded-sm px-3 py-3 text-sm font-medium',

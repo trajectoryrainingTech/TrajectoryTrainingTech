@@ -1,16 +1,16 @@
 import type { Config } from 'tailwindcss';
-import { typeScale } from './src/shared/index';
+import { typeScale } from './src/shared/tokens';
 
 /**
  * Brand colours are declared as RGB channel variables so Tailwind opacity
  * modifiers keep working (`bg-navy/5`, `border-white/10`). The palette is warm
- * off-white, crisp white, ink and a single blue accent — see `app/globals.css`
+ * off-white, crisp white, ink and a single blue accent — see `src/globals.css`
  * for the values. Utility names stay stable so existing markup keeps working.
  */
 const brandColor = (variable: string) => `rgb(var(${variable}) / <alpha-value>)`;
 
 const config: Config = {
-  content: ['./app/**/*.{ts,tsx}', './components/**/*.{ts,tsx}', './lib/**/*.{ts,tsx}'],
+  content: ['./index.html', './src/**/*.{ts,tsx}', './components/**/*.{ts,tsx}', './lib/**/*.{ts,tsx}', './pages/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {

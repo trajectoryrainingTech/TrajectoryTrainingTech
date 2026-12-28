@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { Link } from 'react-router-dom';
 import type { ReactNode } from 'react';
 import { ArrowRight, Clock, GraduationCap, Users } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
@@ -37,7 +37,7 @@ export function ProgramCard({ program }: { program: Program }) {
 
       <h3 className="mt-4 text-lg font-semibold text-navy">
         <Link
-          href={`/programs/${program.slug}`}
+          to={`/programs/${program.slug}`}
           className="transition-colors hover:text-royal focus-visible:text-royal"
         >
           {program.title}
@@ -60,7 +60,7 @@ export function ProgramCard({ program }: { program: Program }) {
       ) : null}
 
       <Link
-        href={`/programs/${program.slug}`}
+        to={`/programs/${program.slug}`}
         className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-royal transition-colors hover:text-navy"
       >
         View track details

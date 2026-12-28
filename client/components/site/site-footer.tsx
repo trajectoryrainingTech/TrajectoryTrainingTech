@@ -1,5 +1,4 @@
-import Link from 'next/link';
-import Image from 'next/image';
+import { Link } from 'react-router-dom';
 import { Facebook, Instagram, Linkedin, Mail, MessageCircle, Phone } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Container } from '@/components/ui/container';
@@ -52,7 +51,7 @@ export function SiteFooter({
     <footer className="border-t border-line bg-band text-navy">
       <Container className="grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-4">
         <div className="lg:col-span-1">
-          <Image
+          <img
             src="/images/trajectory-logo.png"
             alt="Trajectory Training and Consultancy"
             width={258}
@@ -74,7 +73,7 @@ export function SiteFooter({
             {quickLinks.map((link) => (
               <li key={link.href}>
                 <Link
-                  href={link.href}
+                  to={link.href}
                   className="text-navy/75 transition-colors hover:text-navy"
                 >
                   {link.label}
@@ -90,7 +89,7 @@ export function SiteFooter({
             {featuredPrograms.map((program) => (
               <li key={program.slug}>
                 <Link
-                  href={`/programs/${program.slug}`}
+                  to={`/programs/${program.slug}`}
                   className="text-navy/75 transition-colors hover:text-navy"
                 >
                   {program.title}

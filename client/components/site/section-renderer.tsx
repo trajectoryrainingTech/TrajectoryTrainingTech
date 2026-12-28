@@ -1,7 +1,6 @@
-import Link from 'next/link';
-import Image from 'next/image';
+import { Link } from 'react-router-dom';
 import { ArrowRight, ExternalLink, PhoneCall } from 'lucide-react';
-import type { ReactNode } from 'react';
+import type { AnchorHTMLAttributes, ReactNode } from 'react';
 import {
   CheckList,
   Eyebrow,
@@ -46,6 +45,22 @@ const channelLabels: Record<string, string> = {
   whatsapp_group: 'WhatsApp',
 };
 
+function isExternal(href: string): boolean {
+  return /^https?:\/\//i.test(href);
+}
+
+/**
+ * Stand-in for `next/link`: internal paths navigate on the client, absolute URLs fall
+ * through to a normal anchor. Every other anchor prop (target, rel, aria-*) passes on.
+ */
+function AppLink({
+  href,
+  ...rest
+}: { href: string } & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'>) {
+  if (isExternal(href)) return <a href={href} {...rest} />;
+  return <Link to={href} {...rest} />;
+}
+
 function SectionImage({
   mediaId,
   alt,
@@ -60,12 +75,11 @@ function SectionImage({
   if (!mediaId) return null;
   return (
     <div className={cn('relative overflow-hidden bg-surface', className)}>
-      <Image
+      <img
         src={mediaUrl(mediaId)}
         alt={alt}
-        fill
         sizes={sizes ?? '(min-width: 1024px) 50vw, 100vw'}
-        className="object-cover"
+        className="absolute inset-0 h-full w-full object-cover"
       />
     </div>
   );
@@ -91,7 +105,7 @@ function HeroSection({ data }: { data: Partial<HeroData> }) {
           {data.primaryCta || data.secondaryCta ? (
             <div className="mt-8 flex flex-wrap gap-3">
               {data.primaryCta ? (
-                <Link
+                <AppLink
                   href={data.primaryCta.href}
                   target={data.primaryCta.external ? '_blank' : undefined}
                   rel={data.primaryCta.external ? 'noopener noreferrer' : undefined}
@@ -99,17 +113,17 @@ function HeroSection({ data }: { data: Partial<HeroData> }) {
                 >
                   {data.primaryCta.label}
                   <ArrowRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-                </Link>
+                </AppLink>
               ) : null}
               {data.secondaryCta ? (
-                <Link
+                <AppLink
                   href={data.secondaryCta.href}
                   target={data.secondaryCta.external ? '_blank' : undefined}
                   rel={data.secondaryCta.external ? 'noopener noreferrer' : undefined}
                   className="inline-flex h-12 items-center rounded border border-navy/20 bg-white px-6 text-base font-medium text-navy transition-colors hover:border-navy/40"
                 >
                   {data.secondaryCta.label}
-                </Link>
+                </AppLink>
               ) : null}
             </div>
           ) : null}
@@ -192,13 +206,13 @@ function TeacherTrainingSection({ data }: { data: Partial<TrainingData> }) {
           <SectionHeading title={data.heading ?? ''} className="mt-1" />
           {data.body ? <Prose className="mt-6">{data.body}</Prose> : null}
           {data.cta ? (
-            <Link
+            <AppLink
               href={data.cta.href}
               className="mt-8 inline-flex h-11 items-center gap-2 rounded bg-royal px-5 text-sm font-medium text-white transition-colors hover:bg-royal-dark"
             >
               {data.cta.label}
               <ArrowRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-            </Link>
+            </AppLink>
           ) : null}
         </div>
 
@@ -284,13 +298,13 @@ function StudentTracksSection({ data }: { data: Partial<TracksData> }) {
                 </ul>
               ) : null}
               {track.cta ? (
-                <Link
+                <AppLink
                   href={track.cta.href}
                   className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-teal transition-colors hover:text-navy"
                 >
                   {track.cta.label}
                   <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
-                </Link>
+                </AppLink>
               ) : null}
             </div>
           </div>
@@ -353,7 +367,7 @@ function LabsSection({ data }: { data: Partial<LabsData> }) {
                 </>
               ) : null}
               <Link
-                href="/programs"
+                to="/programs"
                 className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-teal transition-colors hover:text-navy"
               >
                 See the programme
@@ -423,7 +437,7 @@ function SocialShowcaseSection({
           description={data.subheading}
           className="sm:max-w-2xl"
         />
-        <Link
+        <AppLink
           href={followCta.href}
           target={followCta.external ? '_blank' : undefined}
           rel={followCta.external ? 'noopener noreferrer' : undefined}
@@ -431,7 +445,7 @@ function SocialShowcaseSection({
         >
           {followCta.label}
           <ExternalLink className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
-        </Link>
+        </AppLink>
       </div>
 
       {items.length > 0 ? (
@@ -460,7 +474,7 @@ function SocialShowcaseSection({
               </article>
             );
             return item.url ? (
-              <Link
+              <AppLink
                 key={item.key}
                 href={item.url}
                 target="_blank"
@@ -468,7 +482,7 @@ function SocialShowcaseSection({
                 className="block h-full"
               >
                 {card}
-              </Link>
+              </AppLink>
             ) : (
               <div key={item.key} className="h-full">
                 {card}

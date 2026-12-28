@@ -1,8 +1,7 @@
 'use client';
 
 import { useEffect, useState, type ReactNode } from 'react';
-import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   ExternalLink,
   FileStack,
@@ -74,7 +73,7 @@ function NavList({ pathname, onNavigate }: { pathname: string; onNavigate?: () =
       {navItems.map((item) => (
         <Link
           key={item.href}
-          href={item.href}
+          to={item.href}
           onClick={onNavigate}
           aria-current={item.match(pathname) ? 'page' : undefined}
           className={navClass(item.match(pathname))}
@@ -93,22 +92,22 @@ function NavList({ pathname, onNavigate }: { pathname: string; onNavigate?: () =
  */
 export function AdminShell({ children }: { children: ReactNode }) {
   const { admin, loading, signOut } = useSession();
-  const pathname = usePathname();
-  const router = useRouter();
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
   const [navOpen, setNavOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
 
   useEffect(() => {
     if (!loading && !admin) {
-      router.replace(`/admin/login?next=${encodeURIComponent(pathname)}`);
+      navigate(`/admin/login?next=${encodeURIComponent(pathname)}`, { replace: true });
     }
-  }, [loading, admin, router, pathname]);
+  }, [loading, admin, navigate, pathname]);
 
   async function handleSignOut() {
     setSigningOut(true);
     try {
       await signOut('current');
-      router.replace('/admin/login');
+      navigate('/admin/login', { replace: true });
     } finally {
       setSigningOut(false);
     }
@@ -125,7 +124,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
   const sidebar = (
     <div className="flex h-full flex-col gap-8 bg-band px-4 py-6">
       <div>
-        <Link href="/admin" className="block text-navy" onClick={() => setNavOpen(false)}>
+        <Link to="/admin" className="block text-navy" onClick={() => setNavOpen(false)}>
           <span className="text-sm font-semibold tracking-tight">{site.shortName} admin</span>
           <span className="mt-0.5 block text-[11px] uppercase tracking-[0.14em] text-muted">
             Content platform
@@ -139,7 +138,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
           <p className="text-[11px] uppercase tracking-[0.12em] text-muted">{admin.role}</p>
         </div>
         <Link
-          href="/"
+          to="/"
           target="_blank"
           rel="noopener"
           className="flex items-center gap-2 text-xs text-navy/75 transition-colors hover:text-navy"
