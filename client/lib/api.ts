@@ -9,10 +9,13 @@ import type { ApiResult } from '@trajectory/shared';
  *    15-minute access token never surfaces as a broken form to an editor.
  */
 
-export const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:4000').replace(
-  /\/+$/,
-  '',
-);
+// The API origin. VITE_API_BASE_URL wins; otherwise production defaults to the deployed
+// API and local development to the local server, so a missing env var at build time can
+// never point the live site at localhost.
+export const API_BASE_URL = (
+  import.meta.env.VITE_API_BASE_URL ??
+  (import.meta.env.PROD ? 'https://api.trajectorytraining.org' : 'http://localhost:4000')
+).replace(/\/+$/, '');
 
 const API_PREFIX = '/api';
 const CSRF_COOKIE = 'trajectory_csrf';

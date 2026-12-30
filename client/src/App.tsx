@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import { JsonLd } from '@/components/site/json-ld';
 import { SiteLayout } from '@/components/site/site-layout';
 import { ToastProvider } from '@/components/ui/toast';
@@ -41,6 +41,9 @@ export function App() {
         <Routes>
           <Route element={<SiteLayout />}>
             <Route path="/" element={<HomePage />} />
+            {/* Legacy/redirect alias — the standalone site has no separate lander, so
+                anything arriving here is sent to the home page instead of 404ing. */}
+            <Route path="/lander" element={<Navigate to="/" replace />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/community" element={<CommunityPage />} />
             <Route path="/contact" element={<ContactPage />} />

@@ -1,6 +1,8 @@
-import { Outlet } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Outlet, useLocation } from 'react-router-dom';
 import { SiteFooter } from '@/components/site/site-footer';
 import { SiteHeader } from '@/components/site/site-header';
+import { refreshScrollTriggers } from '@/lib/motion';
 import {
   defaultSiteSettings,
   defaultSocialChannels,
@@ -14,12 +16,18 @@ import { useAsyncData } from '@/lib/use-async';
  * settings in the browser; the shared brand constants stand in until the API answers.
  */
 export function SiteLayout() {
+  const { pathname } = useLocation();
   const { data } = useAsyncData(
     () => Promise.all([getSocialChannels(), getPublicSiteSettings()]),
     [],
   );
   const channels = data?.[0] ?? defaultSocialChannels;
   const settings = data?.[1] ?? defaultSiteSettings;
+
+  // Recompute scroll-reveal positions once a new route's content has mounted.
+  useEffect(() => {
+    refreshScrollTriggers();
+  }, [pathname]);
 
   return (
     <div className="flex min-h-dvh flex-col bg-surface">

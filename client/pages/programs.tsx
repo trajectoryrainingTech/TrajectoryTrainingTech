@@ -1,5 +1,6 @@
 import { PageSections } from '@/components/site/section-renderer';
 import { ProgramCard } from '@/components/site/program-card';
+import { Reveal } from '@/components/site/reveal';
 import { Section, SectionHeading } from '@/components/ui/container';
 import { JsonLd } from '@/components/site/json-ld';
 import { getPrograms, getSitePage } from '@/lib/content';
@@ -45,11 +46,11 @@ export function ProgramsPage() {
                 title={group.audience.label}
                 description={group.audience.blurb}
               />
-              <div className="mt-8 grid gap-6 md:grid-cols-2">
+              <Reveal stagger className="mt-8 grid gap-6 md:grid-cols-2">
                 {group.programs.map((program) => (
                   <ProgramCard key={program.id} program={program} />
                 ))}
-              </div>
+              </Reveal>
             </div>
           ))}
         </div>

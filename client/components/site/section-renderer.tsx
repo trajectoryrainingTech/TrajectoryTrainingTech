@@ -10,6 +10,7 @@ import {
 } from '@/components/ui/container';
 import { Badge } from '@/components/ui/badge';
 import { Accordion } from '@/components/ui/accordion';
+import { Reveal } from '@/components/site/reveal';
 import { cn } from '@/lib/cn';
 import { mediaUrl } from '@/lib/content';
 import {
@@ -243,7 +244,10 @@ function TeacherTrainingSection({ data }: { data: Partial<TrainingData> }) {
           <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted">
             More projects
           </p>
-          <div className="mt-4 grid gap-px overflow-hidden rounded border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+          <Reveal
+            stagger
+            className="mt-4 grid gap-px overflow-hidden rounded border border-line bg-line sm:grid-cols-2 lg:grid-cols-4"
+          >
             {bullets.map((bullet, index) => (
               <div key={bullet} className="flex flex-col gap-3 bg-white p-5">
                 <span
@@ -255,7 +259,7 @@ function TeacherTrainingSection({ data }: { data: Partial<TrainingData> }) {
                 <p className="text-sm leading-relaxed text-navy/85">{bullet}</p>
               </div>
             ))}
-          </div>
+          </Reveal>
         </div>
       ) : null}
     </Section>
@@ -271,7 +275,7 @@ function StudentTracksSection({ data }: { data: Partial<TracksData> }) {
         title={data.heading ?? ''}
         description={data.subheading}
       />
-      <div className="mt-10 border-t border-line">
+      <Reveal stagger className="mt-10 border-t border-line">
         {tracks.map((track) => (
           <div
             key={track.title}
@@ -309,7 +313,7 @@ function StudentTracksSection({ data }: { data: Partial<TracksData> }) {
             </div>
           </div>
         ))}
-      </div>
+      </Reveal>
     </Section>
   );
 }
@@ -323,7 +327,7 @@ function LabsSection({ data }: { data: Partial<LabsData> }) {
         title={data.heading ?? ''}
         description={data.subheading}
       />
-      <div className="mt-10 border-t border-line">
+      <Reveal stagger className="mt-10 border-t border-line">
         {items.map((item, index) => (
           <div
             key={item.title}
@@ -376,7 +380,7 @@ function LabsSection({ data }: { data: Partial<LabsData> }) {
             </div>
           </div>
         ))}
-      </div>
+      </Reveal>
     </Section>
   );
 }
@@ -449,7 +453,7 @@ function SocialShowcaseSection({
       </div>
 
       {items.length > 0 ? (
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <Reveal stagger className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((item) => {
             const card = (
               <article className="flex h-full flex-col overflow-hidden rounded border border-line bg-white transition-colors hover:border-navy/25">
@@ -489,7 +493,7 @@ function SocialShowcaseSection({
               </div>
             );
           })}
-        </div>
+        </Reveal>
       ) : (
         <p className="mt-8 max-w-prose text-sm leading-relaxed text-muted">
           New workshop photos and competition runs appear here once they have been reviewed.
@@ -529,7 +533,7 @@ function TestimonialsSection({
         title={data.heading ?? ''}
         description={data.subheading}
       />
-      <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <Reveal stagger className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {items.map((item) => (
           <figure
             key={item.key}
@@ -546,7 +550,7 @@ function TestimonialsSection({
             </figcaption>
           </figure>
         ))}
-      </div>
+      </Reveal>
     </Section>
   );
 }
@@ -627,13 +631,14 @@ export function PageSections({
   return (
     <>
       {visible.map((section) => (
-        <SectionRenderer
-          key={section.id}
-          section={section}
-          socialItems={socialItems}
-          testimonials={testimonials}
-          inquiryForm={inquiryForm}
-        />
+        <Reveal key={section.id}>
+          <SectionRenderer
+            section={section}
+            socialItems={socialItems}
+            testimonials={testimonials}
+            inquiryForm={inquiryForm}
+          />
+        </Reveal>
       ))}
     </>
   );

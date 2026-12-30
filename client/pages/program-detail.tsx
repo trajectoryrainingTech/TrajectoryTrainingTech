@@ -3,6 +3,7 @@ import { ArrowRight, Clock, GraduationCap, Users } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { CheckList, Container, Section, SectionHeading } from '@/components/ui/container';
 import { ProgramCard } from '@/components/site/program-card';
+import { Reveal } from '@/components/site/reveal';
 import { InquiryForm } from '@/components/site/inquiry-form';
 import { JsonLd } from '@/components/site/json-ld';
 import { getProgram, getPrograms } from '@/lib/content';
@@ -222,11 +223,11 @@ export function ProgramDetailPage() {
             eyebrow="Also worth reading"
             title={`Other ${trackLabel(program.track).toLowerCase()} tracks`}
           />
-          <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <Reveal stagger className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {related.map((item) => (
               <ProgramCard key={item.id} program={item} />
             ))}
-          </div>
+          </Reveal>
         </Section>
       ) : null}
     </>
