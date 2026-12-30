@@ -10,7 +10,7 @@ import {
 } from '@/components/ui/container';
 import { Badge } from '@/components/ui/badge';
 import { Accordion } from '@/components/ui/accordion';
-import { Reveal } from '@/components/site/reveal';
+import { Reveal, Magnetic } from '@/components/site/reveal';
 import { cn } from '@/lib/cn';
 import { mediaUrl } from '@/lib/content';
 import {
@@ -106,15 +106,17 @@ function HeroSection({ data }: { data: Partial<HeroData> }) {
           {data.primaryCta || data.secondaryCta ? (
             <div className="mt-8 flex flex-wrap gap-3">
               {data.primaryCta ? (
-                <AppLink
-                  href={data.primaryCta.href}
-                  target={data.primaryCta.external ? '_blank' : undefined}
-                  rel={data.primaryCta.external ? 'noopener noreferrer' : undefined}
-                  className="inline-flex h-12 items-center gap-2 rounded bg-royal px-6 text-base font-medium text-white transition-colors hover:bg-royal-dark"
-                >
-                  {data.primaryCta.label}
-                  <ArrowRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-                </AppLink>
+                <Magnetic>
+                  <AppLink
+                    href={data.primaryCta.href}
+                    target={data.primaryCta.external ? '_blank' : undefined}
+                    rel={data.primaryCta.external ? 'noopener noreferrer' : undefined}
+                    className="inline-flex h-12 items-center gap-2 rounded bg-royal px-6 text-base font-medium text-white transition-colors hover:bg-royal-dark"
+                  >
+                    {data.primaryCta.label}
+                    <ArrowRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                  </AppLink>
+                </Magnetic>
               ) : null}
               {data.secondaryCta ? (
                 <AppLink
@@ -138,12 +140,14 @@ function HeroSection({ data }: { data: Partial<HeroData> }) {
             className="absolute -right-3 -top-3 hidden h-full w-full rounded border border-navy/10 lg:block"
           />
           {data.mediaId ? (
-            <SectionImage
-              mediaId={data.mediaId}
-              alt={data.heading ?? 'Trajectory workshop'}
-              className="aspect-[4/5] rounded border border-line"
-              sizes="(min-width: 1024px) 40vw, 100vw"
-            />
+            <Reveal animation="clip">
+              <SectionImage
+                mediaId={data.mediaId}
+                alt={data.heading ?? 'Trajectory workshop'}
+                className="aspect-[4/5] rounded border border-line"
+                sizes="(min-width: 1024px) 40vw, 100vw"
+              />
+            </Reveal>
           ) : (
             <div className="flex aspect-[4/5] flex-col justify-between rounded border border-line bg-white p-6">
               <div>
@@ -178,11 +182,13 @@ function MissionSection({ data }: { data: Partial<MissionData> }) {
         <div>
           <SectionHeading title={data.heading ?? ''} />
           {data.body ? <Prose className="mt-6">{data.body}</Prose> : null}
-          <SectionImage
-            mediaId={data.imageId}
-            alt={data.heading ?? 'Trajectory lab'}
-            className="mt-8 aspect-[16/10] rounded border border-navy/10"
-          />
+          <Reveal animation="scrub" className="mt-8">
+            <SectionImage
+              mediaId={data.imageId}
+              alt={data.heading ?? 'Trajectory lab'}
+              className="aspect-[16/10] rounded border border-navy/10"
+            />
+          </Reveal>
         </div>
         <div className="lg:pt-2">
           <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-teal">

@@ -116,6 +116,41 @@ export function organizationJsonLd(
   };
 }
 
+export interface ServiceInput {
+  name: string;
+  description: string;
+  /** Route path the offering lives on, e.g. `/schools-consultancy`. */
+  path: string;
+  serviceType?: string;
+}
+
+/**
+ * Service for the B2B consultancy offering, scoped to Karachi / Sindh / Pakistan so the
+ * structured data matches the on-page local-intent copy.
+ */
+export function serviceJsonLd(input: ServiceInput): JsonLd {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: input.name,
+    description: input.description,
+    serviceType: input.serviceType ?? 'STEM education and training consultancy',
+    url: absoluteUrl(input.path),
+    areaServed: [
+      { '@type': 'City', name: site.city },
+      { '@type': 'AdministrativeArea', name: site.region },
+      { '@type': 'Country', name: 'Pakistan' },
+    ],
+    provider: {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: site.name,
+      url: SITE_URL,
+      sameAs: socialSameAs(),
+    },
+  };
+}
+
 /** Course for a single program detail page. */
 export function courseJsonLd(program: Program): JsonLd {
   return {

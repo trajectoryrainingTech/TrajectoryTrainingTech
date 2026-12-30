@@ -4,6 +4,7 @@ import { Menu, MessageCircle, X } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { ButtonLink } from '@/components/ui/button';
 import { Container } from '@/components/ui/container';
+import { Magnetic } from '@/components/site/reveal';
 import { contact, site } from '@trajectory/shared';
 import { isActive, siteNavLinks } from './nav-links';
 
@@ -62,9 +63,11 @@ export function SiteHeader() {
             <MessageCircle className="h-4 w-4 text-teal" strokeWidth={1.75} aria-hidden="true" />
             WhatsApp
           </a>
-          <ButtonLink href="/contact" size="sm">
-            Partner With Us
-          </ButtonLink>
+          <Magnetic>
+            <ButtonLink href="/contact" size="sm">
+              Partner With Us
+            </ButtonLink>
+          </Magnetic>
         </div>
 
         <button

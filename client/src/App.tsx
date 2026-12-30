@@ -2,7 +2,7 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import { JsonLd } from '@/components/site/json-ld';
 import { SiteLayout } from '@/components/site/site-layout';
 import { ToastProvider } from '@/components/ui/toast';
-import { organizationJsonLd } from '@/lib/seo';
+import { organizationJsonLd, serviceJsonLd } from '@/lib/seo';
 import { HomePage } from '@/pages/home';
 import { AboutPage } from '@/pages/about';
 import { CommunityPage } from '@/pages/community';
@@ -31,6 +31,15 @@ export function App() {
   return (
     <>
       <JsonLd data={organizationJsonLd('Organization')} />
+      <JsonLd
+        data={serviceJsonLd({
+          name: 'STEM lab setup and teacher training consultancy',
+          description:
+            'Trajectory Training and Consultancy sets up robotics, AI and IoT labs and trains teachers in Karachi, Sindh and across Pakistan.',
+          path: '/schools-consultancy',
+          serviceType: 'STEM education and training consultancy',
+        })}
+      />
       <a
         href="#main"
         className="sr-only-focusable absolute left-4 top-4 z-[70] rounded-sm bg-navy px-4 py-2 text-sm text-white"
